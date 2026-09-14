@@ -1,0 +1,11 @@
+# PP Eiko is licensed for desktop design work only — no commercial webfont
+# licence yet (DESIGN.md §3.1, §9 item 2). Every file below carries the font
+# bytes, as a binary or as base64, so none of them may enter version control.
+#
+# Only the generators and _shared.css are tracked. Run `python3 build.py` to
+# rebuild the artboards; it needs ~/Library/Fonts/ppeiko-medium.otf installed.
+
+ppeiko-medium.woff2
+_font.css
+*.dc.html
+baerum-hudlegekontor-forside.html

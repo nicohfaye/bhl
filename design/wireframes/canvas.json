@@ -1,0 +1,132 @@
+{
+  "pages": [
+    {
+      "id": "page-1",
+      "name": "Forside — brekkpunkt"
+    },
+    {
+      "id": "page-2",
+      "name": "Forkastede retninger"
+    }
+  ],
+  "artboards": [
+    {
+      "file": "Mobile.dc.html",
+      "title": "Mobil · 390",
+      "page": "page-1",
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 5900
+    },
+    {
+      "file": "Tablet.dc.html",
+      "title": "Nettbrett · 768",
+      "page": "page-1",
+      "x": 530,
+      "y": 0,
+      "w": 768,
+      "h": 3600
+    },
+    {
+      "file": "Main.dc.html",
+      "title": "Desktop · 1440",
+      "page": "page-1",
+      "x": 1420,
+      "y": 0,
+      "w": 1440,
+      "h": 4400
+    },
+    {
+      "file": "HeroB.dc.html",
+      "title": "Retning B · Bildeslab",
+      "page": "page-2",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 820
+    },
+    {
+      "file": "HeroC.dc.html",
+      "title": "Retning C · Typografidrevet",
+      "page": "page-2",
+      "x": 1560,
+      "y": 0,
+      "w": 1440,
+      "h": 1100
+    },
+    {
+      "file": "VariantB.dc.html",
+      "title": "B · Hele seksjonen mørk",
+      "page": "page-2",
+      "x": 0,
+      "y": 1250,
+      "w": 1440,
+      "h": 1320
+    },
+    {
+      "file": "VariantC.dc.html",
+      "title": "C · Mørk slab med trinn",
+      "page": "page-2",
+      "x": 1560,
+      "y": 1250,
+      "w": 1440,
+      "h": 1400
+    },
+    {
+      "file": "VariantD.dc.html",
+      "title": "D · Mørk flate på Hudlegene",
+      "page": "page-2",
+      "x": 3120,
+      "y": 1250,
+      "w": 1440,
+      "h": 1450
+    }
+  ],
+  "annotations": [
+    {
+      "id": "n-brekkpunkt",
+      "page": "page-1",
+      "x": 0,
+      "y": -230,
+      "w": 500,
+      "text": "Forside-wireframe på tre brekkpunkt.\n\nEkte geometri fra DESIGN.md: radius, seksjonsrytme, typeskala og gutter er de observerte Stø-verdiene. Grå felt er foto som ennå ikke finnes.\n\nMerk hvordan mobilen komprimerer hardt — 2.5rem mellom seksjoner, ikke en nedskalert 6rem. Behandlingslisten følger de åtte gruppene i SPECS.md §6.4 nøyaktig som de er publisert i dag."
+    },
+    {
+      "id": "n-signal",
+      "page": "page-1",
+      "x": 1420,
+      "y": -230,
+      "w": 460,
+      "text": "Signaturfargen #fcbc7c: CTA-pillen i hero og den aktive nav-understreken over folden. Lenger ned lenken og «Prioritert»-brikken på det mørke kortet.\n\nDet mørke kortet i snarveisseksjonen er den ene mørke flaten siden får — DESIGN.md §2.4 tillater ikke to."
+    },
+    {
+      "id": "n-varsel",
+      "page": "page-1",
+      "x": 1940,
+      "y": -230,
+      "w": 460,
+      "text": "Flatene skifter i rekkefølge: hvitt varsel → wash-bånd (driftsmelding) → mørkt snarveiskort.\n\nVarselet er hvitt med bare signalkanten; tinten er flyttet til driftsmeldingen. Da er det bare én varm flate i denne delen av siden, og den tilhører oppdateringene.\n\nAlt på wash klarer AA uten unntak: brødtekst 10.75:1, eyebrow og dato 6.17:1, lenke 6.33:1."
+    },
+    {
+      "id": "n-hero",
+      "page": "page-2",
+      "x": 0,
+      "y": -260,
+      "w": 620,
+      "text": "Beslutningsspor. Ingenting her er i bruk.\n\nØVERST — hero-retninger. A ble valgt og er bygget inn i forsiden. B står og faller på ett foto vi ikke har; C risikerer å føles tom.\n\nNEDERST — plasseringer av den mørke flaten. A (ett mørkt kort av tre) ble valgt. B legger for stor flate, C gjør henvisningsløypa til sidens andre tyngdepunkt, D var fristende, men §2.4 tillater bare én mørk flate per side."
+    },
+    {
+      "id": "n-typografi",
+      "page": "page-2",
+      "x": 1560,
+      "y": -260,
+      "w": 460,
+      "text": "Displayfonten er ekte PP Eiko Medium, subsettet til latin + norsk og bygget inn i artboardet.\n\nLinjeavstanden på display er 1.05, ikke Støs observerte 1.0 — ringen over å og Å trenger mer luft enn norsk tekst får ved 1.0. Brødteksten er Inter."
+    }
+  ],
+  "launch": {
+    "view": "canvas",
+    "page": "page-1"
+  }
+}

@@ -1,10 +1,91 @@
 <!doctype html>
-<html lang="en">
+<html lang="nb">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/heart-pulse-fill.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>BHL</title>
+
+    <!-- SPECS §9 — local intent: "hudlege Bærum", "hudlege Sandvika", "hudlege Asker" -->
+    <title>Bærum Hudlegekontor – hudlege på Slependen i Bærum</title>
+    <meta
+      name="description"
+      content="Spesialist i hudsykdommer på Slependen i Bærum. Vi utreder og behandler eksem, psoriasis, hudkreft og føflekker for pasienter henvist fra lege. Driftsavtale med Helse Sør-Øst."
+    />
+    <link rel="canonical" href="https://www.hudlegen.com/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="nb_NO" />
+    <meta property="og:site_name" content="Bærum Hudlegekontor" />
+    <meta property="og:title" content="Bærum Hudlegekontor – hudlege på Slependen i Bærum" />
+    <meta
+      property="og:description"
+      content="Spesialist i hudsykdommer på Slependen i Bærum. Pasienter mottas etter henvisning fra lege."
+    />
+    <meta property="og:url" content="https://www.hudlegen.com/" />
+
+    <!--
+      SPECS §9 — MedicalClinic structured data. This is what puts the address,
+      phone and hours into the local pack.
+
+      ⚠️ SPECS §11: openingHoursSpecification below is TELEFONTID, which is the only
+      schedule the current site states unambiguously. Consultation hours are flagged
+      as unconfirmed, and lysbehandling runs on its own schedule entirely. Confirm
+      with the clinic before launch — publishing wrong hours here is worse than
+      publishing none.
+    -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "MedicalClinic",
+        "name": "Bærum Hudlegekontor",
+        "medicalSpecialty": "Dermatology",
+        "url": "https://www.hudlegen.com/",
+        "telephone": "+4767835000",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Slependveien 48",
+          "postalCode": "1341",
+          "addressLocality": "Slependen",
+          "addressRegion": "Viken",
+          "addressCountry": "NO"
+        },
+        "areaServed": ["Bærum", "Sandvika", "Asker", "Slependen"],
+        "availableService": [
+          { "@type": "MedicalProcedure", "name": "Utredning og behandling av eksem" },
+          { "@type": "MedicalProcedure", "name": "Lysbehandling (UVB-TL01)" },
+          { "@type": "MedicalProcedure", "name": "Utredning og behandling av psoriasis" },
+          { "@type": "MedicalProcedure", "name": "Utredning og behandling av hudkreft" },
+          { "@type": "MedicalProcedure", "name": "Undersøkelse av føflekker og dermoskopi" },
+          { "@type": "MedicalProcedure", "name": "Leggsårbehandling" }
+        ],
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Wednesday", "Thursday"],
+            "opens": "09:00",
+            "closes": "11:30"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Wednesday", "Thursday"],
+            "opens": "16:30",
+            "closes": "18:30"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": "Tuesday",
+            "opens": "09:00",
+            "closes": "11:30"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": "Friday",
+            "opens": "09:00",
+            "closes": "12:00"
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

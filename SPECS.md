@@ -82,8 +82,14 @@ The design must make tasks 1–4 reachable without scrolling past a wall of pros
 ### 4.3 Technical
 
 - Existing scaffold: Vite 7, React 19, TypeScript, Tailwind v4, shadcn on `@base-ui/react`, Docker dev.
-- Rendering strategy (client-side SPA vs. pre-rendered static vs. static + CMS) is **not yet decided**.
-  It does not block design. It must be settled before the build milestone — see §11.
+- **Rendering strategy: decided.** Stay on the existing stack — Vite, React, TypeScript, Tailwind v4,
+  shadcn on `@base-ui/react`. No framework change, no CMS vendor.
+- **Content editing: a small authenticated backend service, later.** Driftsmeldinger and opening hours
+  are the content that changes; rather than a CMS or a developer-in-the-loop, the plan is an admin panel
+  behind auth, added after the site ships. Until then content lives as typed data in the repo.
+- Components are authored **pre-render-safe** (no browser-only APIs at module scope, no layout that
+  depends on `window` at first paint) so static pre-rendering can be added without rewriting them. See
+  §11.
 - PP Eiko Medium is licensed for design work only at present. A Pangram Pangram commercial webfont
   licence is required before launch. The font file is kept out of version control until then.
 
@@ -346,8 +352,16 @@ Blocking design:
 
 Blocking build:
 
-1. **Rendering strategy** — client-side SPA, pre-rendered static, or static + lightweight CMS.
-   Affects SEO and who can edit content after launch. Recommended: pre-rendered static.
+1. ~~**Rendering strategy**~~ — **decided**: the existing Vite/React stack, with an authenticated admin
+   service for driftsmeldinger added later (§4.3).
+
+   **Still open, and worth settling before launch rather than after: pre-rendering.** As a pure
+   client-side SPA the pages render empty to anything that does not execute JavaScript — which includes
+   every social preview crawler, and means Google indexes on a delayed second pass. For a clinic whose
+   patients arrive through "hudlege Bærum", that is the one technical decision with a direct effect on
+   whether they are found. It is cheap to add (`vite-react-ssg`, no stack change), and it composes with
+   the planned admin service: the service writes, a webhook triggers a rebuild, the static pages stay
+   static and stay indexable. Deferring it is fine; forgetting it is not.
 
 Blocking launch:
 
@@ -359,9 +373,42 @@ Blocking launch:
    block launch, not design.
 4. **Egenandel / cost information** — absent today, recommended for an avtalespesialist. Needs input.
 5. **Roles for Kari and Elisabeth**, who appear only in the sign-off.
-6. **Photography** — staff portraits and interior/exterior. Placeholder until then.
+6. **Photography** — see §11.1 for the brief. Placeholders until then.
 7. **Clinical review** of all drafted treatment copy.
 8. **Personvernerklæring** content, and whether analytics is wanted.
+
+### 11.1 Photography brief
+
+Derived from testing the clinic's existing exterior photo (`BHL_lokale.jpeg`, 1063×709) in the hero.
+That image is in place as a working placeholder; this is what a commissioned set needs.
+
+**What the existing photo got right, and should be repeated.** It frames the brick building *and* the
+old kalkovn in one shot — the two landmarks the clinic's own directions tell patients to look for
+(§6.6). That is not decoration: it is the same navigational cue as the text, and it is the locality
+thread DESIGN.md §5 asks for. Any replacement exterior shot must keep both in frame.
+
+**What to fix.**
+
+| | Existing | Needed |
+|---|---|---|
+| Resolution | 1063×709 — 0.92× on a 2× display, visibly soft | **~2000px on the long edge** |
+| Framing | Bottom third is the car park; had to be cropped upward | Framed on building + kalkovn, cars out of shot |
+| Light | Blown-out sky, cool blue cast | **Warm light** — DESIGN.md §5; a cool image fights the palette |
+| Format | 275 kB unoptimised JPEG | WebP/AVIF with a `srcset`, done once the final image exists |
+| Orientation | 3:2 landscape | Landscape is correct — the hero slot was widened to suit it |
+
+**The full set.**
+
+1. **Exterior / hero** — as above. Autumn or low warm sun suits the sand palette; overcast midday does not.
+2. **Staff portraits, three doctors** — real rooms, natural light, no studio backdrop, no folded arms.
+   Shot to a square or 4:3 crop; they render at `1.5rem` radius on phone and `3rem` from `md` (§4.4).
+3. **Interior** — the waiting room and a treatment room, for the Behandlinger and Kontakt pages.
+4. **The approach from Slependen stasjon** — optional, but the 250-metre walk and the "down the stairs
+   to the underetasje, not Slependen legesenter" instruction are the site's most-repeated correction.
+   A photograph of the actual entrance would do more than the paragraph does.
+
+**Out of bounds** (DESIGN.md §5): stock clinicians, blue-lit laboratory imagery, and close-up diseased
+skin on public pages.
 
 ## 12. Milestones
 

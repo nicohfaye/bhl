@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# PP Eiko — desktop design licence only until a commercial webfont licence is
+# bought (DESIGN.md §9 item 2). Must not enter version control.
+src/assets/fonts/ppeiko-*.woff2

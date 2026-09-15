@@ -337,8 +337,12 @@ auto-plays, nothing moves on scroll except the header border. All motion inside
 ## 6. Components
 
 **Header.** Sticky, `white`, 1px `rule` bottom border. Wordmark left; nav Inter 500 `body-s`. Active
-nav item carries a `signal` underline 2px and `aria-current="page"`. Below `md`, nav collapses to a
-sheet.
+nav item carries a `signal` underline 2px, `font-weight: 600` and `aria-current="page"`. **Below `lg`
+(1024px), nav collapses to a sheet.**
+
+An earlier draft said `md`. Measured, the five nav items plus the wordmark need **695px** against the
+**704px** available inside a 768px viewport — a 9px margin, which any font fallback or a slightly
+longer label would eat. `lg` is the honest breakpoint.
 
 **The header does not carry the phone number.** An earlier draft put it there permanently on the
 grounds that it is the site's second-most-requested item (SPECS §3). It now lives in the Forside hero
@@ -539,6 +543,18 @@ that slot is actually used for.** The installed components were audited to estab
   outline-offset: 2px;
 }
 ```
+
+### 8.1.0 shadcn's radius and control sizes are not this system's
+
+`buttonVariants` hard-codes `rounded-md`. With `--radius: 0.25rem` that computes to **2px** —
+visually square, against §4.4's `9999px` for buttons. The size variants (`xs`, `sm`, `icon-xs`,
+`icon-sm`) each re-declare their own radius and would override a base change, so every one of them
+moves to `rounded-full`.
+
+`size="lg"` also ships `h-10` (40px) and `px-2.5` (10px) against §6's 48px minimum and `1rem` inline.
+`lg` is the CTA size on this site, so it becomes `h-12 px-4`.
+
+`Badge` needs no change: `rounded-4xl` resolves to 20px on a 20px-tall chip, already a pill.
 
 ### 8.1.1 Why `--primary` is not the signature
 
